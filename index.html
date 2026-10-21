@@ -4,44 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TAP/SAP Eligibility Tool</title>
+<title>SAP Eligibility Tool</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #f5f4f0; --surface: #ffffff; --surface2: #f0efe9;
-    --border: #e0dfd8; --border2: #cccbc3;
-    --text: #1a1a18; --text2: #6b6b63; --text3: #9e9e94;
-    --accent: #1a4f3a; --accent-bg: #e8f2ed; --accent-text: #1a4f3a;
-    --info-bg: #e8eef8; --info-text: #1a3a6b;
+    --bg: #f1f5f2; --surface: #ffffff; --surface2: #e6eee9;
+    --border: #d6e2db; --border2: #b4cbbf;
+    --text: #16211c; --text2: #53635a; --text3: #8a9b92;
+    --accent: #1a4f3a; --accent-bg: #e1efe8; --accent-text: #1a4f3a;
+    --info-bg: #e4efe9; --info-text: #123628;
     --success-bg: #e8f5ec; --success-text: #1a5c2e;
+    --warning-bg: #fdf3e0; --warning-text: #8a5a00;
     --danger-bg: #fdecea; --danger-text: #7a1a1a;
     --radius: 10px; --radius-sm: 7px;
   }
   body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
 
+
   /* Header */
-  header { background: var(--accent); color: #fff; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; position: relative; z-index: 100; }
-  .header-left { display: flex; align-items: center; gap: 14px; }
+  header { background: var(--accent); color: #fff; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 1rem; padding: 0 2rem; height: 60px; position: relative; z-index: 100; }
+  .header-left { grid-column: 1; justify-self: start; display: flex; align-items: center; gap: 14px; min-width: 0; }
   header .logo { width: 34px; height: 34px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: #fff; letter-spacing: -0.5px; flex-shrink: 0; }
   header h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
   header p { font-size: 11px; opacity: 0.65; margin-top: 1px; }
 
-  /* Hamburger */
-  .menu-btn { width: 38px; height: 38px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; transition: background .15s; flex-shrink: 0; }
-  .menu-btn:hover { background: rgba(255,255,255,0.22); }
-  .menu-btn span { display: block; width: 16px; height: 2px; background: #fff; border-radius: 2px; transition: all .2s; }
-  .menu-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .menu-btn.open span:nth-child(2) { opacity: 0; }
-  .menu-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* Header nav buttons (TIV / TAP / Customize) */
+  .header-nav { grid-column: 2; justify-self: center; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .hdr-btn { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); color: #fff; padding: 11px 40px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .15s, color .15s, border-color .15s; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+  .hdr-btn:hover { background: rgba(255,255,255,0.26); }
+  .hdr-btn.active { background: #fff; color: var(--accent-text); border-color: #fff; }
+  .hdr-btn-icon { width: 42px; height: 42px; padding: 0; flex: none; font-size: 17px; }
 
-  .nav-dropdown { position: absolute; top: 60px; right: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 220px; display: none; flex-direction: column; overflow: hidden; z-index: 200; }
-  .nav-dropdown.open { display: flex; }
-  .nav-item { padding: 13px 18px; border: none; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text2); font-family: 'DM Sans', sans-serif; text-align: left; transition: background .1s, color .1s; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); }
-  .nav-item:last-child { border-bottom: none; }
-  .nav-item:hover { background: var(--surface2); color: var(--text); }
-  .nav-item.active { color: var(--accent); font-weight: 600; background: var(--accent-bg); }
-  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  @media (max-width: 560px) {
+    header { padding: 0 1rem; grid-template-columns: auto 1fr auto; }
+    .hdr-btn { padding: 9px 16px; font-size: 13px; }
+    header p { display: none; }
+  }
+
+  /* Chart Finder embed (inside Quick Lookup) */
+  .finder-embed-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .finder-toggle-btn { padding: 9px 16px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface2); cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-text); font-family: 'DM Sans', sans-serif; white-space: nowrap; transition: all .12s; }
+  .finder-toggle-btn:hover { border-color: var(--accent); }
+  .finder-embed-body { display: none; margin-top: 1.25rem; }
+  .chart-edit-btn { padding: 7px 14px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: transparent; color: var(--text2); cursor: pointer; font-size: 12px; font-family: 'DM Sans', sans-serif; transition: all .12s; }
+  .chart-edit-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   /* Layout */
   .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
@@ -52,6 +59,57 @@
   /* Cards */
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
   .card-highlight { background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+
+  /* Federal SAP Planning form + results */
+  .fed-form .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+  .fed-form .full { grid-column: 1 / -1; }
+  .fed-form label { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 8px; }
+  .fed-form input, .fed-form select { width: 100%; padding: 9px 12px; border: 1px solid var(--border2); border-radius: var(--radius-sm); font-family: 'DM Sans', sans-serif; font-size: 14px; background: var(--surface); color: var(--text); outline: none; }
+  .fed-form input:focus, .fed-form select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-bg); }
+  .fed-help { font-size: 12px; color: var(--text2); margin-top: 6px; line-height: 1.5; }
+  .fed-submit { margin-top: 22px; width: 100%; background: var(--accent); color: #fff; border: none; padding: 14px 20px; font-size: 15px; font-weight: 600; border-radius: var(--radius-sm); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity .12s; }
+  .fed-submit:hover { opacity: 0.88; }
+  .fed-results { display: none; margin-top: 26px; }
+  .fed-section-title { font-size: 17px; font-weight: 600; color: var(--text); margin: 28px 0 14px; }
+  .fed-section-title:first-child { margin-top: 0; }
+  .target-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .target-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; }
+  .target-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--text2); margin-bottom: 8px; }
+  .target-value { font-size: 28px; font-weight: 600; color: var(--accent-text); line-height: 1; }
+  .target-note { margin-top: 8px; font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .fed-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-bottom: 4px; }
+  .fed-cards .card h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text2); margin: 0 0 10px; }
+  .fed-metric { font-size: 26px; font-weight: 600; margin: 4px 0; color: var(--text); }
+  .fed-status { font-weight: 600; margin-top: 8px; font-size: 13px; }
+  .fed-ok { color: var(--success-text); }
+  .fed-warn { color: var(--warning-text); }
+  .fed-bad { color: var(--danger-text); }
+  .fed-bar-wrap { background: var(--surface2); border-radius: 999px; height: 10px; margin: 10px 0; overflow: hidden; }
+  .fed-bar { height: 100%; background: var(--accent); width: 0%; transition: .4s; }
+  .fed-table { width: 100%; border-collapse: collapse; margin: 4px 0 22px; font-size: 13px; }
+  .fed-table th { background: var(--accent); color: #fff; padding: 10px 12px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+  .fed-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .fed-table tbody tr:last-child td { border-bottom: none; }
+  .fed-table tbody tr:hover td { background: var(--accent-bg); }
+  .fed-message { border-radius: var(--radius-sm); padding: 14px 16px; line-height: 1.55; margin-top: 4px; font-size: 13px; }
+  .fed-message.okbox { background: var(--success-bg); color: var(--success-text); border-left: 4px solid var(--success-text); }
+  .fed-message.warnbox { background: var(--warning-bg); color: var(--warning-text); border-left: 4px solid var(--warning-text); }
+  .fed-message.badbox { background: var(--danger-bg); color: var(--danger-text); border-left: 4px solid var(--danger-text); }
+  .fed-notice { background: var(--warning-bg); border: 1px solid rgba(138,90,0,0.25); color: var(--warning-text); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 13px; margin-bottom: 1.25rem; line-height: 1.6; }
+  .fed-actions { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-top: 18px; }
+  .fed-actions h3 { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 10px; }
+  .fed-actions ul { margin: 0; padding-left: 18px; }
+  .fed-actions li { font-size: 13px; color: var(--text2); line-height: 1.7; }
+  .fed-table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; margin-bottom: 1rem; }
+  .fed-table-card .fed-table { margin: 0; }
+  /* TIV reference tables */
+  .ref-scroll { max-height: 340px; overflow: auto; position: relative; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .ref-scroll thead th { position: sticky; top: 0; z-index: 1; }
+  .fed-table tbody tr.ref-cur td { background: var(--accent-bg); font-weight: 600; }
+  .fed-table tbody tr.ref-fut td { background: var(--surface2); font-weight: 600; }
+  .ref-pill { display: inline-block; font-size: 10px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-left: 8px; background: var(--accent); color: #fff; vertical-align: middle; }
+  .ref-pill.fut { background: var(--surface); color: var(--accent-text); border: 1px solid var(--accent); }
+  @media (max-width: 780px) { .fed-form .grid2, .fed-cards, .target-row { grid-template-columns: 1fr; } }
 
   /* Form */
   .q-label { font-size: 13px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
@@ -114,8 +172,8 @@
   .ql-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: center; font-size: 13px; }
   .ql-table tbody td:first-child { text-align: left; font-size: 12px; font-weight: 500; color: var(--text2); background: var(--surface2); white-space: nowrap; }
   .ql-table tbody tr:last-child td { border-bottom: none; }
-  .ql-table tbody tr:hover td { background: var(--accent-bg); }
-  .ql-table tbody tr:hover td:first-child { background: var(--accent-bg); }
+  .ql-table tbody td.col-hl { background: var(--accent-bg); }
+  .ql-table thead th.col-hl { filter: brightness(1.15); }
   .ql-pts-sub { font-size: 10px; font-weight: 400; opacity: 0.8; display: block; font-family: 'DM Mono', monospace; margin-top: 2px; }
   .ql-placeholder { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; color: var(--text3); font-size: 14px; }
   .ql-combo-note { font-size: 12px; color: var(--accent-text); background: var(--accent-bg); border: 1px solid rgba(26,79,58,0.2); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 1rem; }
@@ -178,46 +236,34 @@
   .customize-apply { padding: 9px 22px; border: none; border-radius: var(--radius-sm); background: var(--accent); color: #fff; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; }
 
   @media (max-width: 660px) {
-    header { padding: 0 1rem; }
     .edit-layout { grid-template-columns: 1fr; }
     .chart-list { flex-direction: row; flex-wrap: wrap; position: static; }
     .metrics { grid-template-columns: 1fr 1fr; }
     .pay-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
     .ql-controls { gap: .75rem; }
   }
+  /* Credit footer */
+  .site-footer { text-align: center; font-size: 12px; color: var(--text3); padding: 1.5rem 1rem 2rem; }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-left">
-    <div class="logo">TAP</div>
+    <div class="logo">SAP</div>
     <div>
-      <h1>TAP/SAP Eligibility Tool</h1>
-      <p>Financial aid academic progress requirements</p>
+      <h1>SAP Eligibility Tool</h1>
+      <p>Federal SAP planning &amp; TAP/SAP requirements, in one place</p>
     </div>
   </div>
-  <button class="menu-btn" id="menu-btn" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-dropdown" id="nav-dropdown">
-    <button class="nav-item active" id="nav-lookup" onclick="switchSection('lookup',this)">
-      <span class="nav-icon">&#128269;</span> Quick lookup
-    </button>
-    <button class="nav-item" id="nav-finder" onclick="switchSection('finder',this)">
-      <span class="nav-icon">&#128203;</span> Chart finder
-    </button>
-    <button class="nav-item" id="nav-editor" onclick="switchSection('editor',this)">
-      <span class="nav-icon">&#9998;</span> Edit requirements
-    </button>
-    <button class="nav-item" id="nav-customize" onclick="switchSection('customize',this)">
-      <span class="nav-icon">&#127912;</span> Customize
-    </button>
-  </div>
+  <nav class="header-nav">
+    <button class="hdr-btn active" id="nav-tiv" onclick="switchSection('federal',this)">TIV</button>
+    <button class="hdr-btn" id="nav-tap" onclick="switchSection('lookup',this)">TAP</button>
+    <button class="hdr-btn hdr-btn-icon" id="nav-customize" onclick="switchSection('customize',this)" title="Customize" aria-label="Customize">&#127912;</button>
+  </nav>
 </header>
 
 <!-- Floating Points Key -->
-<div class="pts-key-fab">
+<div class="pts-key-fab" id="pts-key-fab" style="display:none;">
   <div class="pts-key-popup" id="pts-key-popup">
     <h4>Points → Payment Key</h4>
   </div>
@@ -226,26 +272,218 @@
 
 <div class="container">
 
+  <!-- FEDERAL SAP PLANNING -->
+  <div id="federal" class="section active">
+    <div class="fed-notice">
+      <strong>Planning tool only:</strong> This is not an official SAP determination. Standards are based on the CSI Federal (Title IV) Satisfactory Academic Progress Guidelines and are measured at the end of the spring term. Students should confirm their status with the Financial Aid Office.
+    </div>
+
+    <form id="sapForm" class="card fed-form">
+      <div class="grid2">
+        <div>
+          <label for="degreeType">Degree Program</label>
+          <select id="degreeType">
+            <option value="bachelors" selected>Bachelor's Degree (Undergraduate)</option>
+            <option value="associate">Associate Degree (Undergraduate)</option>
+            <option value="graduate">Graduate Degree</option>
+          </select>
+          <div class="fed-help">Determines which GPA, pace, and timeframe standards apply.</div>
+        </div>
+        <div>
+          <label for="programCredits">Credits Required for Program</label>
+          <input type="number" id="programCredits" value="120" min="1" step="1" />
+          <div class="fed-help" id="programCreditsHelp">Bachelor's default: 120 credits. Associate default: 60 credits.</div>
+        </div>
+        <div>
+          <label for="attemptedCredits">Total Attempted Credits</label>
+          <input type="number" id="attemptedCredits" min="0" step="0.5" required />
+          <div class="fed-help">Include passed, failed, withdrawn, and repeated credits. Accepted transfer credits count as both attempted and earned.</div>
+        </div>
+        <div>
+          <label for="earnedCredits">Total Earned Credits</label>
+          <input type="number" id="earnedCredits" min="0" step="0.5" required />
+          <div class="fed-help">Credits completed with a passing grade.</div>
+        </div>
+        <div>
+          <label for="currentGpa">Current Cumulative GPA</label>
+          <input type="number" id="currentGpa" min="0" max="4" step="0.01" required />
+        </div>
+        <div>
+          <label for="gpaCredits">Cumulative GPA Credits</label>
+          <input type="number" id="gpaCredits" min="0" step="0.5" required />
+          <div class="fed-help">Credits used in the GPA calculation. If unsure, use attempted credits as a rough estimate.</div>
+        </div>
+        <div class="full">
+          <label for="plannedCredits">Credits Planned Next Term</label>
+          <input type="number" id="plannedCredits" min="1" max="24" step="0.5" value="12" required />
+          <div class="fed-help">The targets below are based on this number. Standards are looked up using attempted credits after these planned credits are added.</div>
+        </div>
+      </div>
+      <button type="submit" class="fed-submit">Check SAP Plan</button>
+    </form>
+
+    <section class="fed-results" id="results">
+      <div class="card-highlight">
+        <div class="fed-section-title">Your Next-Term SAP Target</div>
+        <div class="target-row">
+          <div class="target-card">
+            <div class="target-label">Credits to Successfully Complete</div>
+            <div class="target-value" id="creditsTarget">--</div>
+            <div class="target-note" id="creditsNote">Based on planned credits and required pace.</div>
+          </div>
+          <div class="target-card">
+            <div class="target-label">Approximate Term GPA Needed</div>
+            <div class="target-value" id="gpaTarget">--</div>
+            <div class="target-note" id="gpaNote">Based on cumulative GPA and GPA credits.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fed-section-title">Current Standing</div>
+      <div class="fed-cards">
+        <div class="card">
+          <h3>Current GPA</h3>
+          <div class="fed-metric" id="currentGpaOut">--</div>
+          <div class="fed-bar-wrap"><div class="fed-bar" id="gpaBar"></div></div>
+          <div class="fed-status" id="gpaStatus">--</div>
+        </div>
+        <div class="card">
+          <h3>Current Pace</h3>
+          <div class="fed-metric" id="paceOut">--</div>
+          <div class="fed-bar-wrap"><div class="fed-bar" id="paceBar"></div></div>
+          <div class="fed-status" id="paceStatus">--</div>
+        </div>
+        <div class="card">
+          <h3>Maximum Timeframe</h3>
+          <div class="fed-metric" id="timeframeOut">--</div>
+          <div class="fed-bar-wrap"><div class="fed-bar" id="timeframeBar"></div></div>
+          <div class="fed-status" id="timeframeStatus">--</div>
+        </div>
+      </div>
+
+      <div class="fed-section-title">Standards Applied</div>
+      <div class="fed-table-card">
+        <table class="fed-table">
+          <thead><tr><th>Point in Time</th><th>Attempted Credits</th><th>Minimum GPA</th><th>Minimum % of Attempted Credits Earned</th><th>Maximum Timeframe</th></tr></thead>
+          <tbody id="ruleBody"></tbody>
+        </table>
+      </div>
+
+      <div class="fed-section-title">Dashboard</div>
+      <div class="fed-table-card">
+        <table class="fed-table">
+          <thead><tr><th>Measure</th><th>Current</th><th>Required</th><th>Projected After Next Term</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>GPA</td><td id="dashGpaCurrent">--</td><td id="dashGpaReq">--</td><td id="dashGpaProjected">--</td><td id="dashGpaStatus">--</td></tr>
+            <tr><td>Pace</td><td id="dashPaceCurrent">--</td><td id="dashPaceReq">--</td><td id="dashPaceProjected">--</td><td id="dashPaceStatus">--</td></tr>
+            <tr><td>Max Timeframe</td><td id="dashTimeCurrent">--</td><td id="dashTimeReq">--</td><td id="dashTimeProjected">--</td><td id="dashTimeStatus">--</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="summaryBox" class="fed-message"></div>
+
+      <div class="fed-actions">
+        <h3>Recommended Next Steps</h3>
+        <ul id="nextSteps"></ul>
+      </div>
+    </section>
+
+    <div class="card" id="refCard" style="margin-top:1.25rem">
+      <div class="fed-section-title">CSI Federal SAP Standards</div>
+      <p class="fed-help" style="margin:0 0 14px">
+        After you run the check, the rows that apply to the student are highlighted.
+      </p>
+      <div id="refTables"></div>
+      <div class="fed-actions">
+        <h3>Appeals</h3>
+        <ul>
+          <li>Students who do not meet Title IV SAP standards may appeal to the SAP Appeals Committee; there is no limit on the number of appeals.</li>
+          <li>Deadline for <strong>Fall</strong> semester appeals: <strong>October 31</strong>. Appeals submitted after that are reviewed for Spring.</li>
+          <li>Deadline for <strong>Spring</strong> semester appeals: <strong>March 31</strong>.</li>
+          <li><a href="https://www.csi.cuny.edu/sites/default/files/pdf/finaid/forms/Title_IV_SAP_Appeal_Packet.pdf" target="_blank" rel="noopener" style="color:var(--accent-text)">Title IV SAP Appeal Packet</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <!-- QUICK LOOKUP -->
-  <div id="lookup" class="section active">
+  <div id="lookup" class="section">
+
+    <!-- CHART FINDER (embedded) -->
+    <div class="card" id="finder-embed">
+      <div class="finder-embed-head">
+        <div>
+          <div class="q-label" style="margin-bottom:2px">Not sure which chart applies?</div>
+          <div class="q-sub" style="margin-bottom:0">Answer a few quick questions and we'll point you to the right chart below.</div>
+        </div>
+        <button class="finder-toggle-btn" id="finder-embed-toggle" onclick="toggleFinderEmbed()">Open Chart Finder &#9662;</button>
+      </div>
+      <div class="finder-embed-body" id="finder-embed-body">
+        <div class="divider"></div>
+        <!-- Q1: Degree -->
+        <div class="q-block">
+          <div class="q-label">1. Degree type</div>
+          <div class="btn-group" id="rg-degree">
+            <button class="radio-btn" onclick="pick('degree',&quot;Associate's&quot;,this)">Associate's</button>
+            <button class="radio-btn" onclick="pick('degree',&quot;Bachelor's&quot;,this)">Bachelor's</button>
+          </div>
+        </div>
+        <!-- Q2: Enrollment -->
+        <div class="q-block" id="q2-block" style="display:none">
+          <div class="divider"></div>
+          <div class="q-label">2. Enrollment type</div>
+          <div class="btn-group" id="rg-enroll">
+            <button class="radio-btn" onclick="pick('enroll','full',this)">Full-time TAP (12+ credits)</button>
+            <button class="radio-btn" onclick="pick('enroll','part',this)">Part-time TAP (3–11 credits)</button>
+          </div>
+        </div>
+        <!-- Q3: Accessibility -->
+        <div class="q-block" id="q3-block" style="display:none">
+          <div class="divider"></div>
+          <div class="q-label">3. Are you registered with the Office of Accessibility Services?</div>
+          <div class="q-sub"><em>Students registered with the Office of Accessibility Services are presumed to be disabled as defined by the Americans with Disability Act of 1990 (ADA).</em></div>
+          <div class="btn-group" id="rg-access">
+            <button class="radio-btn" onclick="pick('access','yes',this)">Yes</button>
+            <button class="radio-btn" onclick="pick('access','no',this)">No</button>
+          </div>
+        </div>
+        <!-- Q4: SEEK (only if access=no) -->
+        <div class="q-block" id="q4-block" style="display:none">
+          <div class="divider"></div>
+          <div class="q-label">4. If you meet <u>any</u> of the following, select "Yes":</div>
+          <div class="q-sub">
+            &bull; Are you enrolled in the SEEK program?<br>
+            &bull; Were you required to take remedial courses in at least 2 semesters?<br>
+            &bull; In the term you received your first TAP award, did you take 6 or more remedial credits?
+          </div>
+          <div class="btn-group" id="rg-seek">
+            <button class="radio-btn" onclick="pick('seek','yes',this)">Yes</button>
+            <button class="radio-btn" onclick="pick('seek','no',this)">No</button>
+          </div>
+        </div>
+        <div id="finder-result"></div>
+      </div>
+    </div>
+
     <div class="ql-controls">
       <div class="ql-group">
         <div class="ql-group-label">Chart</div>
         <div class="chart-pill-row">
-          <button class="chart-pill" onclick="qlPickChart('A',this)">A</button>
-          <button class="chart-pill" onclick="qlPickChart('B',this)">B</button>
-          <button class="chart-pill" onclick="qlPickChart('C',this)">C</button>
-          <button class="chart-pill" onclick="qlPickChart('D',this)">D</button>
-          <button class="chart-pill" onclick="qlPickChart('E',this)">E</button>
-          <button class="chart-pill" onclick="qlPickChart('F',this)">F</button>
-          <button class="chart-pill" onclick="qlPickChart('G',this)">G</button>
+          <button class="chart-pill" data-chart="A" onclick="qlPickChart('A',this)">A</button>
+          <button class="chart-pill" data-chart="B" onclick="qlPickChart('B',this)">B</button>
+          <button class="chart-pill" data-chart="C" onclick="qlPickChart('C',this)">C</button>
+          <button class="chart-pill" data-chart="D" onclick="qlPickChart('D',this)">D</button>
+          <button class="chart-pill" data-chart="E" onclick="qlPickChart('E',this)">E</button>
+          <button class="chart-pill" data-chart="F" onclick="qlPickChart('F',this)">F</button>
+          <button class="chart-pill" data-chart="G" onclick="qlPickChart('G',this)">G</button>
         </div>
       </div>
       <div class="ql-group" id="ql-toggle-group">
         <div class="ql-group-label">TAP type</div>
         <div class="tap-toggle">
-          <button class="tap-opt selected" onclick="qlPickTap('full',this)">TAP (full-time)</button>
-          <button class="tap-opt" onclick="qlPickTap('part',this)">PTAP (part-time)</button>
+          <button class="tap-opt selected" data-tap="full" onclick="qlPickTap('full',this)">TAP (full-time)</button>
+          <button class="tap-opt" data-tap="part" onclick="qlPickTap('part',this)">PTAP (part-time)</button>
         </div>
       </div>
     </div>
@@ -254,57 +492,13 @@
     </div>
   </div>
 
-  <!-- CHART FINDER -->
-  <div id="finder" class="section">
-    <div class="card">
-      <!-- Q1: Degree -->
-      <div class="q-block">
-        <div class="q-label">1. Degree type</div>
-        <div class="btn-group" id="rg-degree">
-          <button class="radio-btn" onclick="pick('degree',&quot;Associate's&quot;,this)">Associate's</button>
-          <button class="radio-btn" onclick="pick('degree',&quot;Bachelor's&quot;,this)">Bachelor's</button>
-        </div>
-      </div>
-      <!-- Q2: Enrollment -->
-      <div class="q-block" id="q2-block" style="display:none">
-        <div class="divider"></div>
-        <div class="q-label">2. Enrollment type</div>
-        <div class="btn-group" id="rg-enroll">
-          <button class="radio-btn" onclick="pick('enroll','full',this)">Full-time TAP (12+ credits)</button>
-          <button class="radio-btn" onclick="pick('enroll','part',this)">Part-time TAP (3–11 credits)</button>
-        </div>
-      </div>
-      <!-- Q3: Accessibility -->
-      <div class="q-block" id="q3-block" style="display:none">
-        <div class="divider"></div>
-        <div class="q-label">3. Are you registered with the Office of Accessibility Services?</div>
-        <div class="q-sub"><em>Students registered with the Office of Accessibility Services are presumed to be disabled as defined by the Americans with Disability Act of 1990 (ADA).</em></div>
-        <div class="btn-group" id="rg-access">
-          <button class="radio-btn" onclick="pick('access','yes',this)">Yes</button>
-          <button class="radio-btn" onclick="pick('access','no',this)">No</button>
-        </div>
-      </div>
-      <!-- Q4: SEEK (only if access=no) -->
-      <div class="q-block" id="q4-block" style="display:none">
-        <div class="divider"></div>
-        <div class="q-label">4. If you meet <u>any</u> of the following, select "Yes":</div>
-        <div class="q-sub">
-          &bull; Are you enrolled in the SEEK program?<br>
-          &bull; Were you required to take remedial courses in at least 2 semesters?<br>
-          &bull; In the term you received your first TAP award, did you take 6 or more remedial credits?
-        </div>
-        <div class="btn-group" id="rg-seek">
-          <button class="radio-btn" onclick="pick('seek','yes',this)">Yes</button>
-          <button class="radio-btn" onclick="pick('seek','no',this)">No</button>
-        </div>
-      </div>
-    </div>
-    <div id="finder-result"></div>
-  </div>
-
   <!-- EDITOR -->
   <div id="editor" class="section">
     <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem">
+        <div class="edit-section-title" style="margin-bottom:0">Edit Requirements</div>
+        <button class="chart-edit-btn" onclick="switchSection('lookup', document.getElementById('nav-tap'))">&#8592; Back to Quick Lookup</button>
+      </div>
       <div class="edit-notice">
         &#9998; Edit any cell below and click <strong>Save changes</strong>. Your edits are saved in this browser and will persist next time you open this file on the same computer.
       </div>
@@ -332,8 +526,8 @@
         <div class="customize-row">
           <div><div class="customize-label">Page background</div></div>
           <div class="color-input-wrap">
-            <input type="color" id="c-bg" value="#f5f4f0" oninput="syncColorText('c-bg','ct-bg')">
-            <input type="text" id="ct-bg" value="#f5f4f0" oninput="syncColorPicker('ct-bg','c-bg')">
+            <input type="color" id="c-bg" value="#f1f5f2" oninput="syncColorText('c-bg','ct-bg')">
+            <input type="text" id="ct-bg" value="#f1f5f2" oninput="syncColorPicker('ct-bg','c-bg')">
           </div>
         </div>
         <div class="customize-row">
@@ -346,8 +540,8 @@
         <div class="customize-row">
           <div><div class="customize-label">Primary text color</div></div>
           <div class="color-input-wrap">
-            <input type="color" id="c-text" value="#1a1a18" oninput="syncColorText('c-text','ct-text')">
-            <input type="text" id="ct-text" value="#1a1a18" oninput="syncColorPicker('ct-text','c-text')">
+            <input type="color" id="c-text" value="#16211c" oninput="syncColorText('c-text','ct-text')">
+            <input type="text" id="ct-text" value="#16211c" oninput="syncColorPicker('ct-text','c-text')">
           </div>
         </div>
       </div>
@@ -377,11 +571,11 @@
         <div class="customize-section-title">Header</div>
         <div class="customize-row">
           <div><div class="customize-label">Tool title</div></div>
-          <input type="text" id="c-title" value="TAP/SAP Eligibility Tool" style="flex:1;max-width:280px;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);">
+          <input type="text" id="c-title" value="SAP Eligibility Tool" style="flex:1;max-width:280px;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);">
         </div>
         <div class="customize-row">
           <div><div class="customize-label">Subtitle / tagline</div></div>
-          <input type="text" id="c-subtitle" value="Financial aid academic progress requirements" style="flex:1;max-width:280px;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);">
+          <input type="text" id="c-subtitle" value="Federal SAP planning &amp; TAP/SAP requirements, in one place" style="flex:1;max-width:280px;padding:8px 12px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);">
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:.5rem">
@@ -393,7 +587,305 @@
 
 </div>
 
+<footer class="site-footer">Created by Jessica Brennan &middot; June 2026</footer>
+
 <script>
+/* ===== Federal SAP Planning (CSI Title IV SAP Guidelines) ===== */
+function moneyRound(n) { return Math.round(n * 100) / 100; }
+function pctText(p) { return p === null ? 'N/A' : Number((p * 100).toFixed(1)) + '%'; }
+function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+function fedStatusText(ok) { return ok ? '<span class="fed-ok">Meets standard</span>' : '<span class="fed-bad">Below standard</span>'; }
+function getNumber(id) { return parseFloat(document.getElementById(id).value) || 0; }
+
+const DEGREES = {
+  bachelors: { label: "Bachelor's Degree", programCredits: 120, graduate: false },
+  associate: { label: "Associate Degree", programCredits: 60, graduate: false },
+  graduate:  { label: "Graduate Degree", programCredits: 30, graduate: true }
+};
+const MAX_TIMEFRAME_MULTIPLIER = 1.5;
+const GRAD_GPA = 3.0;
+const GRAD_PACE = 2 / 3;
+
+/* Undergraduate GPA requirements (by credits attempted) */
+const GPA_BRACKETS = [
+  { max: 12, gpa: 1.50, label: '0-12', gpaLabel: '1.50' },
+  { max: 24, gpa: 1.75, label: '13-24', gpaLabel: '1.75' },
+  { max: Infinity, gpa: 2.00, label: '25-above', gpaLabel: '2.00*' }
+];
+
+/* Undergraduate progress requirements (by credits attempted) */
+function paceRow(max, label, pct) {
+  const pctLabel = pct === null ? 'N/A' : (pct === 0.667 ? '66.70%' : Math.round(pct * 100) + '%');
+  const mult = pct === null ? 'N/A' : (pct === 1 ? '1' : (pct === 0.667 ? '0.667' : pct.toFixed(2)));
+  return { max: max, label: label, pct: pct, pctLabel: pctLabel, mult: mult };
+}
+const PACE_TABLES = {
+  bachelors: [
+    paceRow(24, 'From 0 to 24', null),
+    paceRow(30, '25 to 30', 0.15),
+    paceRow(36, '31 to 36', 0.25),
+    paceRow(45, '37 to 45', 0.35),
+    paceRow(48, '46 to 48', 0.40),
+    paceRow(60, '49 to 60', 0.45),
+    paceRow(72, '61 to 72', 0.50),
+    paceRow(94, '73 to 94', 0.55),
+    paceRow(120, '95 to 120', 0.60),
+    paceRow(129, '121 to 129', 0.61),
+    paceRow(138, '130 to 138', 0.62),
+    paceRow(150, '139 to 150', 0.63),
+    paceRow(151, '151', 0.64),
+    paceRow(156, '152 to 156', 0.65),
+    paceRow(164, '157 to 164', 0.66),
+    paceRow(180, '165 to 180', 0.667),
+    paceRow(Infinity, '181 or more', 1)
+  ],
+  associate: [
+    paceRow(15, 'From 0 to 15', null),
+    paceRow(20, '16 to 20', 0.10),
+    paceRow(25, '21 to 25', 0.15),
+    paceRow(30, '26 to 30', 0.20),
+    paceRow(35, '31 to 35', 0.25),
+    paceRow(40, '36 to 40', 0.34),
+    paceRow(45, '41 to 45', 0.43),
+    paceRow(50, '46 to 50', 0.46),
+    paceRow(55, '51 to 55', 0.50),
+    paceRow(60, '56 to 60', 0.54),
+    paceRow(65, '61 to 65', 0.56),
+    paceRow(70, '66 to 70', 0.58),
+    paceRow(75, '71 to 75', 0.60),
+    paceRow(80, '76 to 80', 0.62),
+    paceRow(84, '81 to 84', 0.65),
+    paceRow(90, '85 to 90', 0.667),
+    paceRow(Infinity, 'Greater than 90', 1)
+  ]
+};
+
+/* Look up the GPA and pace standards that apply at a given number of attempted credits */
+function standardsAt(degree, attempted) {
+  if (DEGREES[degree].graduate) {
+    return { gpa: GRAD_GPA, pace: GRAD_PACE, gpaIdx: -1, paceIdx: -1 };
+  }
+  const n = Math.ceil(attempted - 1e-9);
+  const gIdx = GPA_BRACKETS.findIndex(function (b) { return n <= b.max; });
+  const pIdx = PACE_TABLES[degree].findIndex(function (r) { return n <= r.max; });
+  return { gpa: GPA_BRACKETS[gIdx].gpa, pace: PACE_TABLES[degree][pIdx].pct, gpaIdx: gIdx, paceIdx: pIdx };
+}
+
+/* Reference tables (always visible; applicable rows highlighted after a check) */
+function pillHtml(i, curIdx, futIdx) {
+  let h = '';
+  if (i === curIdx) h += '<span class="ref-pill">Now</span>';
+  if (i === futIdx) h += '<span class="ref-pill fut">After next term</span>';
+  return h;
+}
+function rowClass(i, curIdx, futIdx) {
+  return i === curIdx ? 'ref-cur' : (i === futIdx ? 'ref-fut' : '');
+}
+function renderRefTables(degree, curStd, futStd) {
+  const box = document.getElementById('refTables');
+  const curG = curStd ? curStd.gpaIdx : -2, futG = futStd ? futStd.gpaIdx : -2;
+  const curP = curStd ? curStd.paceIdx : -2, futP = futStd ? futStd.paceIdx : -2;
+
+  if (DEGREES[degree].graduate) {
+    box.innerHTML =
+      '<div class="fed-section-title" style="margin-top:0">Graduate Students</div>' +
+      '<table class="fed-table"><thead><tr><th>Component</th><th>Standard</th></tr></thead><tbody>' +
+      '<tr><td>A. Minimum GPA</td><td>3.0 or better, or an academic standing consistent with graduation requirements</td></tr>' +
+      '<tr><td>B. Maximum Time-frame</td><td>May not attempt more than 150% of the credits normally required for the degree</td></tr>' +
+      '<tr><td>C. Pace of Progression</td><td>Must accumulate credits greater than or equal to two-thirds (66.7%) of cumulative credits attempted</td></tr>' +
+      '</tbody></table>';
+    return;
+  }
+
+  const gpaRows = GPA_BRACKETS.map(function (b, i) {
+    return '<tr class="' + rowClass(i, curG, futG) + '"><td>' + b.label + pillHtml(i, curG, futG) + '</td><td>' + b.gpaLabel + '</td></tr>';
+  }).join('');
+
+  const paceRows = PACE_TABLES[degree].map(function (r, i) {
+    return '<tr class="' + rowClass(i, curP, futP) + '" data-ref-row="' + (i === curP ? 'cur' : (i === futP ? 'fut' : '')) + '"><td>' + r.label + pillHtml(i, curP, futP) + '</td><td>' + r.pctLabel + '</td><td>' + r.mult + '</td></tr>';
+  }).join('');
+
+  box.innerHTML =
+    '<div class="fed-section-title" style="margin-top:0">Undergraduate GPA Requirements</div>' +
+    '<div class="ql-table-wrap"><table class="fed-table"><thead><tr><th>Credits Attempted</th><th>Minimum Grade Point Average</th></tr></thead><tbody>' + gpaRows + '</tbody></table></div>' +
+    '<p class="fed-help" style="margin:-10px 0 20px">* 2.0 if you are in a bachelor\'s degree program and after your second year of enrollment.</p>' +
+    '<div class="fed-section-title">Undergraduate Progress Requirements &mdash; ' + DEGREES[degree].label + 's</div>' +
+    '<p class="fed-help" style="margin:0 0 10px">After attempting ' + (degree === 'associate' ? '18 credits in an associate' : '24 credits in a bachelor\'s') + ' degree program, a student must earn (complete with a passing grade) a minimum percentage of total credits attempted.</p>' +
+    '<div class="ref-scroll" id="refPaceScroll"><table class="fed-table" style="margin:0"><thead><tr><th>Number of Attempted Credits</th><th>Minimum % of Attempted Credits to be Earned</th><th>Minimum Earned Credits = Attempted &times;</th></tr></thead><tbody>' + paceRows + '</tbody></table></div>' +
+    '<p class="fed-help" style="margin-top:10px">Maximum time-frame: an undergraduate student may not attempt more than 150% of the credits normally required for completion of the degree.</p>';
+
+  const scroller = document.getElementById('refPaceScroll');
+  const target = scroller.querySelector('tr.ref-cur') || scroller.querySelector('tr.ref-fut');
+  if (target) scroller.scrollTop = Math.max(0, target.offsetTop - 60);
+}
+
+function syncDegreeInputs() {
+  const degree = document.getElementById('degreeType').value;
+  const selected = DEGREES[degree];
+  document.getElementById('programCredits').value = selected.programCredits;
+  document.getElementById('programCreditsHelp').textContent =
+    selected.label + ' default applied: ' + selected.programCredits + ' credits. Adjust if the official program requirement differs.';
+  renderRefTables(degree, null, null);
+}
+
+function calculateSAP(e) {
+  e.preventDefault();
+  const degreeType = document.getElementById('degreeType').value;
+  const rules = DEGREES[degreeType];
+  const programCredits = getNumber('programCredits');
+  const attempted = getNumber('attemptedCredits');
+  const earned = getNumber('earnedCredits');
+  const gpa = getNumber('currentGpa');
+  const gpaCredits = getNumber('gpaCredits');
+  const planned = getNumber('plannedCredits');
+
+  if (earned > attempted) {
+    alert('Earned credits cannot be greater than attempted credits.');
+    return;
+  }
+
+  const futureAttempted = attempted + planned;
+  const curStd = standardsAt(degreeType, attempted);
+  const futStd = standardsAt(degreeType, futureAttempted);
+
+  const maxTimeframe = programCredits * MAX_TIMEFRAME_MULTIPLIER;
+  const currentPace = attempted > 0 ? earned / attempted : 0;
+  const currentTimeframeRatio = maxTimeframe > 0 ? attempted / maxTimeframe : 0;
+
+  /* Pace: standard that applies once the planned credits are attempted */
+  const reqPaceNow = curStd.pace;
+  const reqPaceFuture = futStd.pace;
+  let creditsNeeded = 0;
+  if (reqPaceFuture !== null) {
+    creditsNeeded = Math.max(0, Math.ceil((reqPaceFuture * futureAttempted) - earned - 1e-9));
+  }
+  const canMeetPaceThisTerm = creditsNeeded <= planned;
+  const creditsTarget = Math.min(creditsNeeded, planned);
+  const projectedPace = futureAttempted > 0 ? (earned + creditsTarget) / futureAttempted : 0;
+
+  /* GPA: standard that applies once the planned credits are attempted */
+  const reqGpaNow = curStd.gpa;
+  const reqGpaFuture = futStd.gpa;
+  const exactTermGpa = planned > 0 ? ((reqGpaFuture * (gpaCredits + planned)) - (gpa * gpaCredits)) / planned : 0;
+  const termGpaTarget = Math.max(exactTermGpa, reqGpaFuture);
+  const canMeetGpaThisTerm = termGpaTarget <= 4.0 + 1e-9;
+  const displayTermGpa = canMeetGpaThisTerm ? moneyRound(termGpaTarget).toFixed(2) : 'Above 4.00';
+  const scenarioTermGpa = Math.min(termGpaTarget, 4.0);
+  const projectedGpa = (gpaCredits + planned) > 0 ? ((gpa * gpaCredits) + (scenarioTermGpa * planned)) / (gpaCredits + planned) : 0;
+
+  const gpaOk = gpa >= reqGpaNow - 1e-9;
+  const paceOk = reqPaceNow === null || currentPace >= reqPaceNow - 1e-9;
+  const timeframeOk = attempted <= maxTimeframe;
+  const projectedTimeframeOk = futureAttempted <= maxTimeframe;
+
+  document.getElementById('results').style.display = 'block';
+
+  /* Standards applied */
+  const tfText = programCredits + ' \u00d7 ' + MAX_TIMEFRAME_MULTIPLIER * 100 + '% = ' + maxTimeframe + ' attempted credits';
+  document.getElementById('ruleBody').innerHTML =
+    '<tr><td>Now</td><td>' + attempted + '</td><td>' + reqGpaNow.toFixed(2) + '</td><td>' + pctText(reqPaceNow) + '</td><td>' + tfText + '</td></tr>' +
+    '<tr><td>After next term</td><td>' + futureAttempted + '</td><td>' + reqGpaFuture.toFixed(2) + '</td><td>' + pctText(reqPaceFuture) + '</td><td>' + tfText + '</td></tr>';
+
+  /* Next-term target */
+  document.getElementById('creditsTarget').textContent = canMeetPaceThisTerm ? creditsNeeded + ' of ' + planned : 'All ' + planned;
+  if (reqPaceFuture === null) {
+    document.getElementById('creditsNote').textContent =
+      'No minimum pace applies at ' + futureAttempted + ' attempted credits (' + rules.label + '). Completing all planned credits is still recommended to stay ahead of the next bracket.';
+  } else if (canMeetPaceThisTerm) {
+    document.getElementById('creditsNote').textContent =
+      'To meet the ' + pctText(reqPaceFuture) + ' pace standard at ' + futureAttempted + ' attempted credits, the student should successfully complete at least ' + creditsNeeded + ' of ' + planned + ' planned credits.';
+  } else {
+    document.getElementById('creditsNote').textContent =
+      'Even passing all ' + planned + ' planned credits may not reach the ' + pctText(reqPaceFuture) + ' pace standard in one term. The student should speak with Financial Aid about an academic plan or appeal.';
+  }
+
+  document.getElementById('gpaTarget').textContent = canMeetGpaThisTerm ? displayTermGpa : 'Above 4.00';
+  document.getElementById('gpaNote').textContent = canMeetGpaThisTerm
+    ? (gpa >= reqGpaFuture
+        ? 'The current cumulative GPA meets the ' + reqGpaFuture.toFixed(2) + ' standard that applies after next term. Aim for at least ' + displayTermGpa + ' next term to stay on track.'
+        : 'Approximate term GPA needed across ' + planned + ' planned credits to reach a ' + reqGpaFuture.toFixed(2) + ' cumulative GPA.')
+    : 'A term GPA above 4.00 would be needed to reach the ' + reqGpaFuture.toFixed(2) + ' cumulative GPA standard in one term, so the student likely needs more than one term.';
+
+  /* Current standing */
+  document.getElementById('currentGpaOut').textContent = gpa.toFixed(2);
+  document.getElementById('paceOut').textContent = attempted > 0 ? pctText(currentPace) : 'N/A';
+  document.getElementById('timeframeOut').textContent = attempted + ' / ' + maxTimeframe;
+
+  document.getElementById('gpaBar').style.width = clamp((gpa / reqGpaNow) * 100, 0, 100) + '%';
+  document.getElementById('paceBar').style.width = (reqPaceNow === null ? 100 : clamp((currentPace / reqPaceNow) * 100, 0, 100)) + '%';
+  document.getElementById('timeframeBar').style.width = clamp(currentTimeframeRatio * 100, 0, 100) + '%';
+
+  document.getElementById('gpaStatus').innerHTML = fedStatusText(gpaOk);
+  document.getElementById('paceStatus').innerHTML = reqPaceNow === null ? '<span class="fed-ok">No pace requirement yet</span>' : fedStatusText(paceOk);
+  document.getElementById('timeframeStatus').innerHTML = timeframeOk ? '<span class="fed-ok">Within limit</span>' : '<span class="fed-bad">Over limit</span>';
+
+  /* Dashboard */
+  const sameGpaReq = reqGpaNow === reqGpaFuture;
+  const samePaceReq = reqPaceNow === reqPaceFuture;
+  document.getElementById('dashGpaCurrent').textContent = gpa.toFixed(2);
+  document.getElementById('dashGpaReq').textContent = sameGpaReq ? reqGpaNow.toFixed(2) : reqGpaNow.toFixed(2) + ' now \u2192 ' + reqGpaFuture.toFixed(2) + ' after next term';
+  document.getElementById('dashGpaProjected').textContent = projectedGpa.toFixed(2);
+  document.getElementById('dashGpaStatus').innerHTML = gpaOk
+    ? '<span class="fed-ok">Currently meeting</span>'
+    : (canMeetGpaThisTerm ? '<span class="fed-warn">Can potentially regain</span>' : '<span class="fed-bad">Cannot regain in one term</span>');
+
+  document.getElementById('dashPaceCurrent').textContent = attempted > 0 ? pctText(currentPace) : 'N/A';
+  document.getElementById('dashPaceReq').textContent = samePaceReq ? pctText(reqPaceNow) : pctText(reqPaceNow) + ' now \u2192 ' + pctText(reqPaceFuture) + ' after next term';
+  document.getElementById('dashPaceProjected').textContent = pctText(projectedPace);
+  document.getElementById('dashPaceStatus').innerHTML = paceOk
+    ? '<span class="fed-ok">' + (reqPaceNow === null ? 'No requirement yet' : 'Currently meeting') + '</span>'
+    : (canMeetPaceThisTerm ? '<span class="fed-warn">Can potentially regain</span>' : '<span class="fed-bad">Cannot regain in one term</span>');
+
+  document.getElementById('dashTimeCurrent').textContent = attempted + ' attempted';
+  document.getElementById('dashTimeReq').textContent = '\u2264 ' + maxTimeframe + ' attempted';
+  document.getElementById('dashTimeProjected').textContent = futureAttempted + ' attempted';
+  document.getElementById('dashTimeStatus').innerHTML = projectedTimeframeOk ? '<span class="fed-ok">Within limit</span>' : '<span class="fed-bad">At risk/over limit</span>';
+
+  /* Summary */
+  const futurePaceOk = reqPaceFuture === null || canMeetPaceThisTerm;
+  const summary = document.getElementById('summaryBox');
+  let summaryClass = 'fed-message okbox';
+  let summaryHtml = '';
+  if (gpaOk && paceOk && projectedTimeframeOk) {
+    summaryHtml = '<strong>Summary:</strong> Based on the CSI ' + rules.label + ' standards, the student appears to be meeting the core SAP standards. To stay on track next term, the student should complete planned credits successfully and aim for at least a ' + displayTermGpa + ' term GPA.';
+  } else if ((canMeetGpaThisTerm || gpaOk) && (futurePaceOk || paceOk) && projectedTimeframeOk) {
+    summaryClass = 'fed-message warnbox';
+    summaryHtml = '<strong>Summary:</strong> Based on the CSI ' + rules.label + ' standards, the student may be able to regain or maintain SAP after next term, but should focus on the targets above and consult Financial Aid or advising before changing enrollment.';
+  } else {
+    summaryClass = 'fed-message badbox';
+    summaryHtml = '<strong>Summary:</strong> Based on the CSI ' + rules.label + ' standards, the student may not be able to regain SAP in one term. A Title IV SAP appeal, a formal academic plan, or a Financial Aid review may be needed.';
+  }
+  summary.className = summaryClass;
+  summary.innerHTML = summaryHtml;
+
+  /* Next steps */
+  const steps = [];
+  if (reqPaceFuture === null) {
+    steps.push('No minimum pace applies yet, but completing all planned credits keeps the student ahead of the next bracket.');
+  } else if (!paceOk) {
+    steps.push('Successfully complete as many planned credits as possible; target: ' + (canMeetPaceThisTerm ? creditsNeeded + ' of ' + planned : 'all ' + planned + ', though this may not fully restore pace') + '.');
+  } else {
+    steps.push('Complete at least ' + creditsNeeded + ' of ' + planned + ' planned credits to stay above the ' + pctText(reqPaceFuture) + ' pace standard. Avoid withdrawals or unsuccessful attempts where possible.');
+  }
+  if (!gpaOk || !canMeetGpaThisTerm) steps.push('Target term GPA: ' + displayTermGpa + '. Meet with an advisor or tutoring/support services early in the term.');
+  else steps.push('Maintain at least a ' + displayTermGpa + ' term GPA to protect cumulative SAP standing.');
+  if (!projectedTimeframeOk) steps.push('Review maximum timeframe immediately; planned credits may exceed the 150% program limit.');
+  if (!gpaOk || !paceOk || !projectedTimeframeOk || !canMeetGpaThisTerm || !futurePaceOk) {
+    steps.push('Students who do not meet SAP may submit a Title IV SAP Appeal. Deadlines: Fall semester October 31; Spring semester March 31.');
+  }
+  steps.push('Confirm official SAP status with the Financial Aid Office before relying on this estimate.');
+
+  document.getElementById('nextSteps').innerHTML = steps.map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+  renderRefTables(degreeType, curStd, futStd);
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('degreeType').addEventListener('change', syncDegreeInputs);
+document.getElementById('sapForm').addEventListener('submit', calculateSAP);
+syncDegreeInputs();
+/* ===== End Federal SAP Planning ===== */
+
 const DEFAULT_CHARTS={A:{applies:"All students who received TAP before AY 2005-2006.",full:{maxPay:10,creditsLastTerm:[0,6,6,9,9,12,12,12,12,12],totalCredits:[0,0,6,18,31,45,60,75,90,105],gpa:[0,0,1.00,1.20,2.00,2.00,2.00,2.00,2.00,2.00]},part:{maxPay:10,creditsLastTerm:[0,1.5,1.5,3,3,3,3,3,3,3],totalCredits:[0,0,6,18,31,45,60,75,90,105],gpa:[0,2.00,2.00,2.00,2.00,2.00,2.00,2.00,2.00,2.00]}},B:{applies:"Bachelor's students in SEEK/Remedial, or first TAP between AY 2006-07 and 2009-10.",full:{maxPay:10,creditsLastTerm:[0,6,6,9,9,12,12,12,12,12],totalCredits:[0,3,9,21,33,45,60,75,90,105],gpa:[0,0,1.00,1.20,2.00,2.00,2.00,2.00,2.00,2.00]},part:{maxPay:10,creditsLastTerm:[0,1.5,1.5,3,3,3,3,3,3,3],totalCredits:[0,3,9,21,33,45,60,75,90,105],gpa:[0,2.00,2.00,2.00,2.00,2.00,2.00,2.00,2.00,2.00]}},C:{applies:"Associate's students in SEEK/Remedial, or first TAP between AY 2006-07 and 2009-10.",full:{maxPay:6,creditsLastTerm:[0,6,6,9,9,12],totalCredits:[0,3,9,18,30,45],gpa:[0,0.50,0.75,1.30,2.00,2.00]},part:{maxPay:6,creditsLastTerm:[0,1.5,1.5,3,3,3],totalCredits:[0,3,9,18,30,45],gpa:[0,2.00,2.00,2.00,2.00,2.00]}},D:{applies:"Bachelor's students, first TAP AY 2010-11 or later, NOT registered with accessibility services.",full:{maxPay:8,creditsLastTerm:[0,6,6,9,9,12,12,12],totalCredits:[0,6,15,27,39,51,66,81],gpa:[0,1.50,1.80,1.80,2.00,2.00,2.00,2.00]},part:{maxPay:8,creditsLastTerm:[0,1.5,1.5,3,3,3,3,3],totalCredits:[0,6,15,27,39,51,66,81],gpa:[0,2.00,2.00,2.00,2.00,2.00,2.00,2.00]}},E:{applies:"Associate's students, first TAP AY 2010-11 or later, NOT registered with accessibility services.",full:{maxPay:6,creditsLastTerm:[0,6,6,9,9,12],totalCredits:[0,6,15,27,39,51],gpa:[0,1.30,1.50,1.80,2.00,2.00]},part:{maxPay:6,creditsLastTerm:[0,1.5,1.5,3,3,3],totalCredits:[0,6,15,27,39,51],gpa:[0,2.00,2.00,2.00,2.00,2.00]}},F:{applies:"Bachelor's students, first TAP AY 2010-11 or later, registered with Office of Accessibility Services. TAP and Part-Time TAP combined.",full:{maxPay:10,pacePercent:[0,50,50,75,75,100,100,100,100,100],totalCredits:[0,3,9,21,33,45,60,75,90,105],gpa:[0,1.5,1.8,1.8,2.0,2.0,2.0,2.0,2.0,2.0]},part:null},G:{applies:"Associate's students, first TAP AY 2010-11 or later, registered with Office of Accessibility Services. TAP and Part-Time TAP combined.",full:{maxPay:8,pacePercent:[0,50,50,75,75,100,100,100],totalCredits:[0,3,9,18,30,42,51,60],gpa:[0,1.3,1.5,1.8,2.0,2.0,2.0,2.0]},part:null}};
 
 function loadCharts(){try{const s=localStorage.getItem('tap_charts_v1');if(s)return JSON.parse(s);}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_CHARTS));}
@@ -404,24 +896,42 @@ const PAYMENT_POINTS=[{pay:1,min:0,max:5.5},{pay:2,min:6,max:11.5},{pay:3,min:12
 function pointsToPayment(pts){const p=parseFloat(pts);if(isNaN(p)||p<0)return null;const m=PAYMENT_POINTS.find(r=>p>=r.min&&p<=r.max);return m?m.pay:null;}
 function ptsLabel(pay){const r=PAYMENT_POINTS.find(r=>r.pay===pay);return r?r.min+'-'+r.max:'--';}
 
-/* Menu */
-function toggleMenu(){
-  document.getElementById('menu-btn').classList.toggle('open');
-  document.getElementById('nav-dropdown').classList.toggle('open');
-}
-document.addEventListener('click',function(e){
-  const btn=document.getElementById('menu-btn');
-  const dd=document.getElementById('nav-dropdown');
-  if(!btn.contains(e.target)&&!dd.contains(e.target)){btn.classList.remove('open');dd.classList.remove('open');}
-});
 function switchSection(sec,el){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.hdr-btn').forEach(n=>n.classList.remove('active'));
   document.getElementById(sec).classList.add('active');
-  el.classList.add('active');
-  document.getElementById('menu-btn').classList.remove('open');
-  document.getElementById('nav-dropdown').classList.remove('open');
+  if(el)el.classList.add('active');
+  const isTapSection = (sec==='lookup'||sec==='editor');
+  document.getElementById('pts-key-fab').style.display = isTapSection ? 'flex' : 'none';
+  if(!isTapSection){
+    document.getElementById('pts-key-popup').classList.remove('open');
+  }
   if(sec==='editor')renderEditChartList();
+}
+/* Chart Finder embed (inside Quick Lookup) */
+function toggleFinderEmbed(){ showFinderEmbed(); }
+function showFinderEmbed(forceOpen){
+  const body=document.getElementById('finder-embed-body');
+  const btn=document.getElementById('finder-embed-toggle');
+  const isOpen=body.style.display==='block';
+  const open=(forceOpen!==undefined)?forceOpen:!isOpen;
+  body.style.display=open?'block':'none';
+  btn.textContent=open?'Hide Chart Finder \u25B4':'Open Chart Finder \u25BE';
+  if(open){setTimeout(function(){document.getElementById('finder-embed').scrollIntoView({behavior:'smooth',block:'start'});},50);}
+}
+function jumpToChart(chart,tapType){
+  const pill=document.querySelector('.chart-pill[data-chart="'+chart+'"]');
+  if(pill)qlPickChart(chart,pill);
+  const isCombo=(chart==='F'||chart==='G');
+  if(!isCombo&&tapType){
+    const opt=document.querySelector('.tap-opt[data-tap="'+tapType+'"]');
+    if(opt)qlPickTap(tapType,opt);
+  }
+  setTimeout(function(){document.getElementById('ql-result').scrollIntoView({behavior:'smooth',block:'start'});},60);
+}
+function goEditChart(k){
+  switchSection('editor',document.getElementById('nav-tap'));
+  selectEditChart(k);
 }
 
 function ordinal(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
@@ -454,7 +964,7 @@ function renderQlTable(){
   const pays=Array.from({length:d.maxPay},(_,i)=>i+1);
   const tapLabel=isCombo?'TAP & Part-Time TAP (combined)':(qlTap==='full'?'Full-time TAP (12+ credits)':'Part-time TAP (3-11 credits)');
   const comboNote=isCombo?'<p class="ql-combo-note">Charts F &amp; G use a single combined table for both TAP types.</p>':'';
-  ra.innerHTML='<div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.5rem"><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+qlChart+'</span><span style="font-size:13px;font-weight:600;color:var(--text)">'+tapLabel+'</span></div><p class="applies-note">'+c.applies+'</p>'+comboNote+'<div class="ql-table-wrap"><table class="ql-table"><thead><tr><th>Requirement</th>'+pays.map(function(p){return '<th>'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total credits accrued</td>'+pays.map(function(_,i){return '<td>'+d.totalCredits[i]+'</td>';}).join('')+'</tr><tr><td>Minimum GPA</td>'+pays.map(function(_,i){return '<td>'+(d.gpa[i]===0?'0':d.gpa[i].toFixed(2))+'</td>';}).join('')+'</tr><tr><td>'+(hasPace?'Completion rate':'Credits last term')+'</td>'+pays.map(function(_,i){return '<td>'+(hasPace?d.pacePercent[i]+'%':d.creditsLastTerm[i])+'</td>';}).join('')+'</tr></tbody></table></div></div>';
+  ra.innerHTML='<div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.5rem"><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+qlChart+'</span><span style="font-size:13px;font-weight:600;color:var(--text)">'+tapLabel+'</span></div><p class="applies-note">'+c.applies+'</p>'+comboNote+'<div class="ql-table-wrap"><table class="ql-table"><thead><tr><th>Requirement</th>'+pays.map(function(p){return '<th>'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total credits accrued</td>'+pays.map(function(_,i){return '<td>'+d.totalCredits[i]+'</td>';}).join('')+'</tr><tr><td>Minimum GPA</td>'+pays.map(function(_,i){return '<td>'+(d.gpa[i]===0?'0':d.gpa[i].toFixed(2))+'</td>';}).join('')+'</tr><tr><td>'+(hasPace?'Completion rate':'Credits last term')+'</td>'+pays.map(function(_,i){return '<td>'+(hasPace?d.pacePercent[i]+'%':d.creditsLastTerm[i])+'</td>';}).join('')+'</tr></tbody></table></div><div style="text-align:right;margin-top:1rem"><button class="chart-edit-btn" onclick="goEditChart(\''+qlChart+'\')">&#9998; Edit Chart '+qlChart+'</button></div></div>';
 }
 
 /* Metrics builder */
@@ -486,7 +996,7 @@ function renderEditPanel(k){
     const pays=Array.from({length:d.maxPay},function(_,i){return i+1;});
     html+='<div class="variant-label">'+label+'</div><div style="overflow-x:auto;margin-bottom:1rem"><table class="edit-table"><thead><tr><th style="min-width:140px">Requirement</th>'+pays.map(function(p){return '<th style="min-width:54px">'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total credits accrued</td>'+pays.map(function(_,i){return '<td><input type="number" step="1" min="0" value="'+d.totalCredits[i]+'" data-chart="'+k+'" data-type="'+type+'" data-row="totalCredits" data-idx="'+i+'" oninput="onEdit(this)"></td>';}).join('')+'</tr><tr><td>Min GPA</td>'+pays.map(function(_,i){return '<td><input type="number" step="0.01" min="0" max="4" value="'+d.gpa[i]+'" data-chart="'+k+'" data-type="'+type+'" data-row="gpa" data-idx="'+i+'" oninput="onEdit(this)"></td>';}).join('')+'</tr><tr><td>'+rowLabel+'</td>'+pays.map(function(_,i){return '<td><input type="number" step="'+(hasPace?'1':'0.5')+'" min="0" '+(hasPace?'max="100"':'')+' value="'+d[rowKey][i]+'" data-chart="'+k+'" data-type="'+type+'" data-row="'+rowKey+'" data-idx="'+i+'" oninput="onEdit(this)"></td>';}).join('')+'</tr></tbody></table></div>';
   });
-  html+='<div class="save-bar"><button class="save-btn" onclick="saveEdits(\''+k+'\')">Save changes</button><button class="reset-btn" onclick="resetChart(\''+k+'\')">Reset Chart '+k+' to default</button><span class="save-msg" id="smsg-'+k+'">&#10003; Saved!</span></div>';
+  html+='<div class="save-bar"><button class="save-btn" onclick="saveEdits(\''+k+'\')">Save changes</button><button class="reset-btn" onclick="resetChart(\''+k+'\')">Reset Chart '+k+' to default</button><button class="chart-edit-btn" onclick="switchSection(\'lookup\', document.getElementById(\'nav-tap\'))">&#8592; Back to Quick Lookup</button><span class="save-msg" id="smsg-'+k+'">&#10003; Saved!</span></div>';
   document.getElementById('edit-panel').innerHTML=html;
 }
 function onEdit(input){const d=input.dataset;const val=parseFloat(input.value);if(!isNaN(val))CHARTS[d.chart][d.type][d.row][parseInt(d.idx)]=val;}
@@ -495,7 +1005,6 @@ function resetChart(k){if(!confirm('Reset Chart '+k+' to its original default va
 
 /* Finder */
 const state={};
-let selFinder=null;
 function pick(key,val,el){
   state[key]=val;
   const group=el.closest('.btn-group');
@@ -527,7 +1036,6 @@ function pick(key,val,el){
     }
   }
 
-  selFinder=null;
   renderFinderResult();
 }
 function getChart(){
@@ -539,30 +1047,12 @@ function getChart(){
   // seek=no
   return degree==="Bachelor's"?'D':'E';
 }
-function buildFinderPayBtns(maxPay){
-  let html=Array.from({length:Math.min(maxPay,10)},function(_,i){const p=i+1;return '<button class="pay-btn'+(selFinder===p?' selected':'')+'" onclick="pickFinderPay('+p+',this)">'+ordinal(p)+'</button>';}).join('');
-  for(let p=11;p<=maxPay;p++)html+='<button class="pay-btn'+(selFinder===p?' selected':'')+'" onclick="pickFinderPay('+p+',this)">'+ordinal(p)+'</button>';
-  return html;
-}
-function buildFinderChartTable(chart,tapType){
-  const c=CHARTS[chart];
-  const isCombo=(chart==='F'||chart==='G');
-  const d=isCombo?c.full:(tapType==='part'&&c.part?c.part:c.full);
-  const hasPace=!!d.pacePercent;
-  const pays=Array.from({length:d.maxPay},function(_,i){return i+1;});
-  return '<div class="ql-table-wrap" style="margin-top:1.25rem"><table class="ql-table"><thead><tr><th>Requirement</th>'+pays.map(function(p){return '<th>'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total credits accrued</td>'+pays.map(function(_,i){return '<td>'+d.totalCredits[i]+'</td>';}).join('')+'</tr><tr><td>Minimum GPA</td>'+pays.map(function(_,i){return '<td>'+(d.gpa[i]===0?'0':d.gpa[i].toFixed(2))+'</td>';}).join('')+'</tr><tr><td>'+(hasPace?'Completion rate':'Credits last term')+'</td>'+pays.map(function(_,i){return '<td>'+(hasPace?d.pacePercent[i]+'%':d.creditsLastTerm[i])+'</td>';}).join('')+'</tr></tbody></table></div>';
-}
 function renderFinderResult(){
   const ra=document.getElementById('finder-result');
   const chart=getChart();if(!chart){ra.innerHTML='';return;}
-  const c=CHARTS[chart];const tapType=state.enroll||'full';const data=(chart==='F'||chart==='G')?c.full:(tapType==='part'&&c.part?c.part:c.full);
-  ra.innerHTML='<div class="card-highlight"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:15px;font-weight:600;color:var(--text)">This student uses</span><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+chart+'</span></div><p class="applies-note">'+c.applies+'</p>'+((chart==='F'||chart==='G')?'<p class="applies-note">Charts F &amp; G apply to both TAP types.</p>':'')+buildFinderChartTable(chart,tapType)+'<div class="divider" style="margin-top:1.25rem"></div><div class="row-label" style="margin-bottom:8px">Select a payment to see requirements</div><div class="pay-grid" id="finder-pay-btns">'+buildFinderPayBtns(data.maxPay)+'</div><div class="or-div"><span>or enter points</span></div><div class="pts-row"><div style="flex:1"><label style="font-size:12px;color:var(--text2);display:block;margin-bottom:5px">Points total</label><input type="number" id="f-pts" placeholder="e.g. 14.5" min="0" max="59.5" step="0.5" oninput="ptsToPaymentFinder()"/></div><button onclick="clearPtsFinder()">Clear</button></div><div id="pay-result" style="margin-top:1.25rem"></div></div>';
-  if(selFinder)showPayResult(selFinder,chart,tapType);
+  const c=CHARTS[chart];const tapType=state.enroll||'full';
+  ra.innerHTML='<div class="card-highlight" style="margin-top:1.25rem"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:15px;font-weight:600;color:var(--text)">This student uses</span><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+chart+'</span></div><p class="applies-note">'+c.applies+'</p>'+((chart==='F'||chart==='G')?'<p class="applies-note">Charts F &amp; G apply to both TAP types.</p>':'')+'<button class="save-btn" onclick="jumpToChart(\''+chart+'\',\''+tapType+'\')">View Chart '+chart+' below &#8595;</button></div>';
 }
-function pickFinderPay(n,el){selFinder=n;document.querySelectorAll('#finder-pay-btns .pay-btn').forEach(function(b){b.classList.remove('selected');});el.classList.add('selected');const fpts=document.getElementById('f-pts');if(fpts)fpts.value='';showPayResult(n,getChart(),state.enroll||'full');}
-function ptsToPaymentFinder(){const pay=pointsToPayment(document.getElementById('f-pts').value);if(pay){selFinder=pay;document.querySelectorAll('#finder-pay-btns .pay-btn').forEach(function(b,i){b.classList.toggle('selected',i+1===pay);});showPayResult(pay,getChart(),state.enroll||'full');}else{selFinder=null;document.querySelectorAll('#finder-pay-btns .pay-btn').forEach(function(b){b.classList.remove('selected');});const pr=document.getElementById('pay-result');if(pr)pr.innerHTML='';}}
-function clearPtsFinder(){const el=document.getElementById('f-pts');if(el)el.value='';selFinder=null;document.querySelectorAll('#finder-pay-btns .pay-btn').forEach(function(b){b.classList.remove('selected');});const pr=document.getElementById('pay-result');if(pr)pr.innerHTML='';}
-function showPayResult(n,chart,tapType){const pr=document.getElementById('pay-result');if(!pr||!chart)return;const c=CHARTS[chart];const data=(chart==='F'||chart==='G')?c.full:(tapType==='part'&&c.part?c.part:c.full);if(n>data.maxPay){pr.innerHTML='<p style="font-size:13px;color:var(--text2)">Chart '+chart+' only goes up to payment '+data.maxPay+'.</p>';return;}pr.innerHTML=buildMetrics(n-1,data,n);}
 
 /* Points Key Popup */
 function buildPtsKeyContent(){
@@ -575,7 +1065,7 @@ function togglePtsKey(){const p=document.getElementById('pts-key-popup');p.class
 
 
 /* Customize */
-const DEFAULTS_CUSTOMIZE={accent:'#1a4f3a',bg:'#f5f4f0',surface:'#ffffff',text:'#1a1a18',font:"'DM Sans', sans-serif",fontsize:'15px',title:'TAP/SAP Eligibility Tool',subtitle:'Financial aid academic progress requirements'};
+const DEFAULTS_CUSTOMIZE={accent:'#1a4f3a',bg:'#f1f5f2',surface:'#ffffff',text:'#16211c',font:"'DM Sans', sans-serif",fontsize:'15px',title:'SAP Eligibility Tool',subtitle:'Federal SAP planning & TAP/SAP requirements, in one place'};
 function loadCustomize(){try{const s=localStorage.getItem('tap_customize_v1');if(s)return Object.assign({},DEFAULTS_CUSTOMIZE,JSON.parse(s));}catch(e){}return Object.assign({},DEFAULTS_CUSTOMIZE);}
 function saveCustomizeData(obj){localStorage.setItem('tap_customize_v1',JSON.stringify(obj));}
 function syncColorText(colorId,textId){document.getElementById(textId).value=document.getElementById(colorId).value;applyCustomize();}
@@ -632,6 +1122,25 @@ function resetCustomize(){
   document.getElementById('c-subtitle').value=s.subtitle;
   applyCustomize();
 })();
+
+/* TAP table: highlight the hovered column instead of the row */
+(function(){
+  function clear(t){t.querySelectorAll('.col-hl').forEach(function(c){c.classList.remove('col-hl');});}
+  document.addEventListener('mouseover',function(e){
+    var cell=e.target.closest&&e.target.closest('.ql-table td, .ql-table th');
+    if(!cell)return;
+    var table=cell.closest('.ql-table');
+    clear(table);
+    var idx=cell.cellIndex;
+    if(idx<1)return;
+    table.querySelectorAll('tr').forEach(function(r){if(r.cells[idx])r.cells[idx].classList.add('col-hl');});
+  });
+  document.addEventListener('mouseout',function(e){
+    var table=e.target.closest&&e.target.closest('.ql-table');
+    if(table&&!(e.relatedTarget&&table.contains(e.relatedTarget)))clear(table);
+  });
+})();
+
 </script>
 
 <script data-goatcounter="https://jessica00.goatcounter.com/count"
