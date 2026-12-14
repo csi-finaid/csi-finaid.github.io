@@ -109,7 +109,7 @@
   .ql-table tbody td.col-hl { background: var(--accent-bg); }
   .ql-table thead th.col-hl { filter: brightness(1.15); }
   .ql-pts-sub { font-size: 10px; font-weight: 400; opacity: 0.8; display: block; font-family: 'DM Mono', monospace; margin-top: 2px; }
-  .ql-placeholder { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; color: var(--text3); font-size: 14px; }
+  .ql-placeholder { margin-bottom: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 3rem 2rem; text-align: center; color: var(--text3); font-size: 14px; }
   .ql-combo-note { font-size: 12px; color: var(--accent-text); background: var(--accent-bg); border: 1px solid rgba(63,74,84,0.2); border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 1rem; }
 
   /* Floating Points Key */
@@ -147,6 +147,14 @@
   @media (max-width: 660px) { body { padding: 0; } .csi-head { border-radius: 0; } .csi-body.container { padding: 1rem; } }
   @media (max-width: 560px) { .csi-brand, .csi-headtext { padding: 16px; } .csi-logo { height: 40px; } }
   @media print { .csi-brand { background: #3F4A54; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .pts-key-fab, .finder-toggle-btn { display: none; } }
+
+  /* Contact card */
+  .contact-card { text-align: left; }
+  .contact-card h3 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .contact-card address { font-style: normal; font-size: 14px; color: var(--text2); line-height: 1.7; }
+  .contact-card a { color: var(--accent-text); font-weight: 600; text-decoration: underline; }
+  .contact-card a:hover { opacity: .8; }
+  .contact-card .contact-cta { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text2); }
 </style>
 </head>
 <body>
@@ -242,10 +250,10 @@
         </div>
       </div>
       <div class="ql-group" id="ql-toggle-group">
-        <div class="ql-group-label">TAP Type (Prior Semester's Credit Load)</div>
+        <div class="ql-group-label">Enrollment Type (Prior Semester's Credit Load)</div>
         <div class="tap-toggle">
-          <button class="tap-opt selected" data-tap="full" onclick="qlPickTap('full',this)">TAP (full-time)</button>
-          <button class="tap-opt" data-tap="part" onclick="qlPickTap('part',this)">PTAP (part-time)</button>
+          <button class="tap-opt selected" data-tap="full" onclick="qlPickTap('full',this)">Full-time TAP (12+ credits)</button>
+          <button class="tap-opt" data-tap="part" onclick="qlPickTap('part',this)">Part-time TAP (3-11 credits)</button>
         </div>
       </div>
     </div>
@@ -254,6 +262,18 @@
     </div>
   </div>
 
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card contact-card">
+    <h3>Questions? We are here to help.</h3>
+    <address>
+      Office of Student Financial Aid, Enrollment Services<br>
+      Building 2A, Room 106<br>
+      Email: <a href="mailto:FinancialAid@csi.cuny.edu">FinancialAid@csi.cuny.edu</a> or <a href="mailto:NYSAid@csi.cuny.edu">NYSAid@csi.cuny.edu</a><br>
+      Phone: <a href="tel:+17189822030">718.982.2030</a>
+    </address>
+    <p class="contact-cta"><a href="https://forms.office.com/r/q4kbde9bee" target="_blank" rel="noopener">TAP SAP Chart Questionnaire</a> for a member of the TAP Team to review and contact you to explain your eligibility.</p>
   </div>
 
 </div>
@@ -435,5 +455,6 @@ function togglePtsKey(){const p=document.getElementById('pts-key-popup');p.class
 
 <script data-goatcounter="https://jessica00.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
 </body>
 </html>
