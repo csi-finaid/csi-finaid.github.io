@@ -242,7 +242,7 @@
         </div>
       </div>
       <div class="ql-group" id="ql-toggle-group">
-        <div class="ql-group-label">TAP Type (Last Semester's Credit Load)</div>
+        <div class="ql-group-label">TAP Type (Prior Semester's Credit Load)</div>
         <div class="tap-toggle">
           <button class="tap-opt selected" data-tap="full" onclick="qlPickTap('full',this)">TAP (full-time)</button>
           <button class="tap-opt" data-tap="part" onclick="qlPickTap('part',this)">PTAP (part-time)</button>
@@ -342,14 +342,14 @@ function renderQlTable(){
   const pays=Array.from({length:d.maxPay},(_,i)=>i+1);
   const tapLabel=isCombo?'TAP & Part-Time TAP (combined)':(qlTap==='full'?'Full-time TAP (12+ credits)':'Part-time TAP (3-11 credits)');
   const comboNote='';
-  ra.innerHTML='<div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.5rem"><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+qlChart+'</span><span style="font-size:13px;font-weight:600;color:var(--text)">'+tapLabel+'</span></div><p class="applies-note">'+c.applies+'</p>'+comboNote+'<div class="ql-table-wrap"><table class="ql-table"><thead><tr><th>Requirement</th>'+pays.map(function(p){return '<th>'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total credits accrued</td>'+pays.map(function(_,i){return '<td>'+d.totalCredits[i]+'</td>';}).join('')+'</tr><tr><td>Minimum GPA</td>'+pays.map(function(_,i){return '<td>'+(d.gpa[i]===0?'0':d.gpa[i].toFixed(2))+'</td>';}).join('')+'</tr><tr><td>'+(hasPace?'Completion rate':'Credits last term')+'</td>'+pays.map(function(_,i){return '<td>'+(hasPace?d.pacePercent[i]+'%':d.creditsLastTerm[i])+'</td>';}).join('')+'</tr></tbody></table></div></div>';
+  ra.innerHTML='<div class="card" style="padding:1.25rem 1.5rem"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:.5rem"><span class="chart-tag" style="font-size:14px;padding:4px 14px">Chart '+qlChart+'</span><span style="font-size:13px;font-weight:600;color:var(--text)">'+tapLabel+'</span></div><p class="applies-note">'+c.applies+'</p>'+comboNote+'<div class="ql-table-wrap"><table class="ql-table"><thead><tr><th>Requirement</th>'+pays.map(function(p){return '<th>'+ordinal(p)+'</th>';}).join('')+'</tr></thead><tbody><tr><td>Total Credits Accrued</td>'+pays.map(function(_,i){return '<td>'+d.totalCredits[i]+'</td>';}).join('')+'</tr><tr><td>Minimum GPA</td>'+pays.map(function(_,i){return '<td>'+(d.gpa[i]===0?'0':d.gpa[i].toFixed(2))+'</td>';}).join('')+'</tr><tr><td>'+(hasPace?'Completion rate':'Credits last term')+'</td>'+pays.map(function(_,i){return '<td>'+(hasPace?d.pacePercent[i]+'%':d.creditsLastTerm[i])+'</td>';}).join('')+'</tr></tbody></table></div></div>';
 }
 
 /* Metrics builder */
 function buildMetrics(i,data,payNum){
   const hasPace=!!data.pacePercent;
   const pts=PAYMENT_POINTS.find(function(r){return r.pay===payNum;});
-  return '<div class="metrics"><div class="metric"><div class="metric-label">Total credits accrued</div><div class="metric-val">'+data.totalCredits[i]+'</div><div class="metric-unit">credits</div></div><div class="metric"><div class="metric-label">Minimum GPA</div><div class="metric-val">'+(data.gpa[i]===0?'0':data.gpa[i].toFixed(2))+'</div></div>'+(hasPace?'<div class="metric"><div class="metric-label">Completion rate</div><div class="metric-val">'+data.pacePercent[i]+'%</div><div class="metric-unit">of registered credits</div></div>':'<div class="metric"><div class="metric-label">Credits last term</div><div class="metric-val">'+data.creditsLastTerm[i]+'</div><div class="metric-unit">credits completed</div></div>')+'</div>'+(pts?'<p class="pts-note">'+ordinal(payNum)+' payment = '+pts.min+'-'+pts.max+' points</p>':'');
+  return '<div class="metrics"><div class="metric"><div class="metric-label">Total credits accrued</div><div class="metric-val">'+data.totalCredits[i]+'</div><div class="metric-unit">credits</div></div><div class="metric"><div class="metric-label">Minimum GPA</div><div class="metric-val">'+(data.gpa[i]===0?'0':data.gpa[i].toFixed(2))+'</div></div>'+(hasPace?'<div class="metric"><div class="metric-label">Completion rate</div><div class="metric-val">'+data.pacePercent[i]+'%</div><div class="metric-unit">of registered credits</div></div>':'<div class="metric"><div class="metric-label">Credits Completed Prior Term</div><div class="metric-val">'+data.creditsLastTerm[i]+'</div><div class="metric-unit">credits completed</div></div>')+'</div>'+(pts?'<p class="pts-note">'+ordinal(payNum)+' payment = '+pts.min+'-'+pts.max+' points</p>':'');
 }
 
 /* Finder */
